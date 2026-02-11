@@ -10,8 +10,8 @@ const PublicLayout = () => (
     <footer className="border-t bg-primary text-primary-foreground">
       <div className="container py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
-          <h3 className="font-display text-lg font-bold text-accent mb-3">FilmFreeway</h3>
-          <p className="text-sm opacity-80">The world's #1 platform for film festival submissions.</p>
+          <h3 className="font-display text-lg font-bold text-accent mb-3">MIFF</h3>
+          <p className="text-sm opacity-80">Mumbai International Film Festival — Celebrating cinema from around the world.</p>
         </div>
         <div>
           <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider text-accent">Platform</h4>
@@ -40,7 +40,7 @@ const PublicLayout = () => (
         </div>
       </div>
       <div className="border-t border-primary-foreground/10 py-4">
-        <p className="text-center text-sm opacity-60">© 2026 FilmFreeway. Academic Case Study Prototype.</p>
+        <p className="text-center text-sm opacity-60">© 2026 MIFF. Academic Case Study Prototype.</p>
       </div>
     </footer>
   </div>
