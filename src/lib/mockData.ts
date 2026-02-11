@@ -188,7 +188,7 @@ export const mockUser = {
 };
 
 export const testimonials = [
-  { name: "James Rodriguez", role: "Documentary Filmmaker", quote: "FilmFreeway made submitting to festivals so much easier. I've gotten into 5 festivals this year!", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" },
+  { name: "James Rodriguez", role: "Documentary Filmmaker", quote: "Mumba Festival made submitting to festivals so much easier. I've gotten into 5 festivals this year!", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" },
   { name: "Priya Sharma", role: "Short Film Director", quote: "The tracking system is incredible. I always know where my submissions stand.", avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" },
   { name: "Marcus Johnson", role: "Festival Organizer", quote: "Managing submissions has never been this streamlined. Our workflow improved dramatically.", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" },
 ];
