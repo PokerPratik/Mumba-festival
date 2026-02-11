@@ -12,7 +12,7 @@ const PublicNavbar = () => {
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
           <img src={logo} alt="MIFF Logo" className="h-9 w-9 rounded object-cover" />
-          <span className="text-xl font-bold font-display text-primary">MIFF</span>
+          <span className="text-xl font-bold font-display text-primary">Mumba Festival</span>
         </Link>
 
         {/* Desktop nav */}

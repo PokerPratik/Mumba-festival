@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { UserPlus, FolderPlus, Search, BarChart3, ArrowRight } from "lucide-react";
 
 const steps = [
-  { icon: UserPlus, title: "Create Your Account", desc: "Sign up for a free FilmFreeway account. Set up your filmmaker profile with your bio, photo, and filmography." },
+  { icon: UserPlus, title: "Create Your Account", desc: "Sign up for a free Mumba Festival account. Set up your filmmaker profile with your bio, photo, and filmography." },
   { icon: FolderPlus, title: "Add Your Project", desc: "Create a project for your film or screenplay. Add details like title, logline, genre, credits, and upload media." },
   { icon: Search, title: "Browse & Submit", desc: "Search thousands of festivals by category, location, and deadline. Submit to any festival with just a few clicks." },
   { icon: BarChart3, title: "Track Your Results", desc: "Monitor all your submissions from your dashboard. Get notifications when your status changes." },
@@ -14,7 +14,7 @@ const HowItWorks = () => (
     <div className="text-center space-y-4">
       <h1 className="text-4xl font-display font-bold text-primary">How It Works</h1>
       <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-        FilmFreeway makes it easy to submit your films to festivals. Here's how to get started.
+        Mumba Festival makes it easy to submit your films to festivals. Here's how to get started.
       </p>
     </div>
 
