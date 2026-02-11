@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { Film, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import logo from "@/assets/logo.jpeg";
 
 const PublicNavbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -10,8 +11,8 @@ const PublicNavbar = () => {
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
-          <Film className="h-7 w-7 text-accent" />
-          <span className="text-xl font-bold font-display text-primary">FilmFreeway</span>
+          <img src={logo} alt="MIFF Logo" className="h-9 w-9 rounded object-cover" />
+          <span className="text-xl font-bold font-display text-primary">MIFF</span>
         </Link>
 
         {/* Desktop nav */}

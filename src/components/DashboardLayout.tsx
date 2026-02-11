@@ -1,8 +1,9 @@
 import { NavLink as RouterNavLink, Outlet, useNavigate } from "react-router-dom";
-import { Film, LayoutDashboard, FolderOpen, Send, Search, User, Settings, LogOut, Menu } from "lucide-react";
+import { LayoutDashboard, FolderOpen, Send, Search, User, Settings, LogOut, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/logo.jpeg";
 
 const sidebarItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
@@ -25,8 +26,8 @@ const DashboardLayout = () => {
         collapsed ? "w-16" : "w-60"
       )}>
         <div className="flex items-center gap-2 p-4 border-b border-sidebar-border">
-          <Film className="h-6 w-6 text-sidebar-primary shrink-0" />
-          {!collapsed && <span className="font-display font-bold text-sidebar-primary">FilmFreeway</span>}
+          <img src={logo} alt="MIFF Logo" className="h-7 w-7 rounded object-cover shrink-0" />
+          {!collapsed && <span className="font-display font-bold text-sidebar-primary">MIFF</span>}
         </div>
 
         <nav className="flex-1 py-4 space-y-1 px-2">
@@ -70,8 +71,8 @@ const DashboardLayout = () => {
       <div className="flex-1 flex flex-col">
         <header className="md:hidden flex items-center justify-between p-4 border-b bg-sidebar text-sidebar-foreground">
           <div className="flex items-center gap-2">
-            <Film className="h-5 w-5 text-sidebar-primary" />
-            <span className="font-display font-bold text-sidebar-primary text-sm">FilmFreeway</span>
+            <img src={logo} alt="MIFF Logo" className="h-6 w-6 rounded object-cover" />
+            <span className="font-display font-bold text-sidebar-primary text-sm">MIFF</span>
           </div>
           <MobileNav />
         </header>
