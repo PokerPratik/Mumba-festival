@@ -9,20 +9,23 @@ const RoleCheck = () => {
   useEffect(() => {
     if (!isLoaded || !isSignedIn) return;
 
-    fetch("http://localhost:5000/api/check-role", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ clerkId: user.id }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (!data.role) {
-          navigate("/onboarding");
-        }
-      });
-  }, [isLoaded, isSignedIn]);
+    const role = user?.unsafeMetadata?.role;
+
+    if (!role) {
+      navigate("/home");
+      return;
+    }
+
+    if (role === "filmmaker") {
+      navigate("/dashboard");
+      return;
+    }
+
+    if (role === "organizer") {
+      navigate("/organizer-dashboard");
+      return;
+    }
+  }, [isLoaded, isSignedIn, user, navigate]);
 
   return null;
 };

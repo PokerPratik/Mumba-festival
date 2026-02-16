@@ -16,64 +16,52 @@ const PublicNavbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 border-b bg-background">
       <div className="container flex h-16 items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/home" className="flex items-center gap-2">
           <img
             src={logo}
-            alt="MIFF Logo"
+            alt="Mumba Festival Logo"
             className="h-9 w-9 rounded object-cover"
           />
-          <span className="text-xl font-bold font-display text-primary">
-            Mumba Festival
-          </span>
+          <span className="text-xl font-bold text-primary">Mumba Festival</span>
         </Link>
 
         {/* ================= DESKTOP NAV ================= */}
         <nav className="hidden md:flex items-center gap-6">
           <Link
             to="/browse"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground"
           >
             Browse Festivals
           </Link>
 
           <Link
             to="/how-it-works"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground"
           >
             How It Works
           </Link>
 
           <SignedOut>
-            {/* Login Modal */}
-            <SignInButton mode="modal">
+            {/* LOGIN */}
+            <SignInButton mode="modal" forceRedirectUrl="/onboarding">
               <Button variant="outline" size="sm">
                 Log In
               </Button>
             </SignInButton>
 
-            {/* Signup Modal */}
-            <SignUpButton mode="modal">
-              <Button
-                size="sm"
-                className="bg-accent text-accent-foreground hover:bg-accent/90"
-              >
+            {/* SIGNUP */}
+            <SignUpButton mode="modal" forceRedirectUrl="/onboarding">
+              <Button size="sm" className="bg-accent text-accent-foreground">
                 Sign Up
               </Button>
             </SignUpButton>
           </SignedOut>
 
           <SignedIn>
-            <UserButton
-              afterSignOutUrl="/"
-              appearance={{
-                elements: {
-                  avatarBox: "h-10 w-10",
-                },
-              }}
-            />
+            <UserButton afterSignOutUrl="/home" />
           </SignedIn>
         </nav>
 
@@ -93,49 +81,31 @@ const PublicNavbar = () => {
       {/* ================= MOBILE MENU ================= */}
       {mobileOpen && (
         <div className="md:hidden border-t bg-background p-4 space-y-3">
-          <Link
-            to="/browse"
-            className="block text-sm font-medium py-2"
-            onClick={() => setMobileOpen(false)}
-          >
+          <Link to="/browse" onClick={() => setMobileOpen(false)}>
             Browse Festivals
           </Link>
 
-          <Link
-            to="/how-it-works"
-            className="block text-sm font-medium py-2"
-            onClick={() => setMobileOpen(false)}
-          >
+          <Link to="/how-it-works" onClick={() => setMobileOpen(false)}>
             How It Works
           </Link>
 
-          <div className="flex gap-2 pt-2">
-            <SignedOut>
-              <SignInButton mode="modal">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Log In
-                </Button>
-              </SignInButton>
+          <SignedOut>
+            <SignInButton mode="modal" forceRedirectUrl="/onboarding">
+              <Button variant="outline" size="sm">
+                Log In
+              </Button>
+            </SignInButton>
 
-              <SignUpButton mode="modal">
-                <Button
-                  size="sm"
-                  className="bg-accent text-accent-foreground hover:bg-accent/90"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Sign Up
-                </Button>
-              </SignUpButton>
-            </SignedOut>
+            <SignUpButton mode="modal" forceRedirectUrl="/onboarding">
+              <Button size="sm" className="bg-accent">
+                Sign Up
+              </Button>
+            </SignUpButton>
+          </SignedOut>
 
-            <SignedIn>
-              <UserButton afterSignOutUrl="/" />
-            </SignedIn>
-          </div>
+          <SignedIn>
+            <UserButton afterSignOutUrl="/" />
+          </SignedIn>
         </div>
       )}
     </header>

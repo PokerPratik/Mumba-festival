@@ -39,7 +39,7 @@ const DashboardLayout = () => {
 
   const handleLogout = async () => {
     setLogoutOpen(false);
-    await signOut({ redirectUrl: "/" }); // ✅ Proper Clerk logout
+    await signOut({ redirectUrl: "/home" }); // ✅ Proper Clerk logout
   };
 
   return (
