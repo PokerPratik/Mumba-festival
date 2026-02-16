@@ -1,8 +1,4 @@
-import {
-  NavLink as RouterNavLink,
-  Outlet,
-  useNavigate,
-} from "react-router-dom";
+import { NavLink as RouterNavLink, Outlet } from "react-router-dom";
 import {
   LayoutDashboard,
   FolderOpen,
@@ -24,12 +20,13 @@ import {
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/logo.jpeg";
+import { useClerk } from "@clerk/clerk-react";
 
 const sidebarItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "My Projects", url: "/dashboard/projects", icon: FolderOpen },
   { title: "Submissions", url: "/dashboard/submissions", icon: Send },
-  { title: "Browse Festivals", url: "/browse", icon: Search },
+  { title: "Browse Festivals", url: "/dashboard/browse", icon: Search },
   { title: "Profile", url: "/dashboard/profile", icon: User },
   { title: "Settings", url: "/dashboard/settings", icon: Settings },
 ];
@@ -37,12 +34,12 @@ const sidebarItems = [
 const DashboardLayout = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
-  const navigate = useNavigate();
 
-  const handleLogout = () => {
-    localStorage.removeItem("user"); // optional
+  const { signOut } = useClerk();
+
+  const handleLogout = async () => {
     setLogoutOpen(false);
-    navigate("/");
+    await signOut({ redirectUrl: "/" }); // ✅ Proper Clerk logout
   };
 
   return (
@@ -107,7 +104,7 @@ const DashboardLayout = () => {
         </div>
       </aside>
 
-      {/* Logout Dialog */}
+      {/* Logout Confirmation Dialog */}
       <Dialog open={logoutOpen} onOpenChange={setLogoutOpen}>
         <DialogContent>
           <DialogHeader>
